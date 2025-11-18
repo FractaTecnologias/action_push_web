@@ -6,8 +6,8 @@ Gem::Specification.new do |spec|
   spec.authors     = [ "Chris Oliver" ]
   spec.email       = [ "excid3@gmail.com" ]
   spec.homepage    = "https://github.com/excid3/action_push_web"
-  spec.summary     = "TODO: Summary of ActionPushWeb."
-  spec.description = "TODO: Description of ActionPushWeb."
+  spec.summary     = "Summary of ActionPushWeb."
+  spec.description = "Description of ActionPushWeb."
   spec.license     = "MIT"
 
   # Prevent pushing this gem to RubyGems.org. To allow pushes either set the "allowed_push_host"
