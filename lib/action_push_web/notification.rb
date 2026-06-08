@@ -2,10 +2,17 @@
 
 module ActionPushWeb
   class Notification
+    # Web Push delivery options that map to HTTP headers (Ttl/Urgency), not to the
+    # notification payload the browser renders. Pulled out before building the
+    # payload so they reach the Request instead of leaking into the
+    # showNotification options. Anything else stays a notification option.
+    REQUEST_OPTIONS = %i[ ttl urgency ].freeze
+
     def initialize(endpoint:, p256dh_key:, auth_key:, title:, **options)
       @endpoint = endpoint
       @p256dh_key = p256dh_key
       @auth_key = auth_key
+      @request_options = options.extract!(*REQUEST_OPTIONS)
       @payload = build_payload(title, options)
     end
 
@@ -17,6 +24,7 @@ module ActionPushWeb
         auth: @auth_key,
         vapid: ActionPushWeb.vapid_identification,
         connection: connection,
+        **@request_options,
       ).perform
     end
 
